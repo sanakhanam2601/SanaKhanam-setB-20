@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c35">
+
+    <title>ExpenseFlow | Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a class="brand" href="#">
+            <span class="brand-icon">₹</span>
+
+            <span>
+                <strong>ExpenseFlow</strong>
+                <small>SMART MONEY MANAGEMENT</small>
+            </span>
+        </a>
+
+        <div class="side-caption">WORKSPACE</div>
+
+        <a class="nav-item active" href="#dashboard">
+            <span>◈</span> Dashboard
+        </a>
+
+        <a class="nav-item" href="#expenses">
+            <span>▤</span> All expenses
+        </a>
+
+        <div class="sidebar-promo">
+            <div class="promo-icon">💎</div>
+
+            <strong>Spend wisely.</strong>
+
+            <p>
+                Track your spending, understand your habits
+                and stay in control of your money.
+            </p>
+        </div>
+
+        <div class="side-footer">
+            EXPENSEFLOW <span>✦</span> ADMIN
+            <br>
+            <small>Spring Boot + MySQL</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header" id="dashboard">
+
+            <div>
+                <div class="breadcrumb">
+                    WORKSPACE <span>/</span> OVERVIEW
+                </div>
+
+                <h1>Expense dashboard</h1>
+
+                <p class="subheading">
+                    Every rupee matters. Keep your finances organised.
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="api-status">
+                    <i id="statusDot" class="status-dot pending"></i>
+                    <span id="statusText">Connecting...</span>
+                </div>
+
+                <button class="button primary" id="addExpenseBtn">
+                    ＋ Add expense
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card stat-feature">
+
+                <div class="stat-label">
+                    Total expenses
+                    <span class="stat-symbol">₹</span>
+                </div>
+
+                <div class="stat-number" id="totalAmount">₹0</div>
+
+                <div class="stat-note">
+                    Total amount recorded
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-label">
+                    Total transactions
+                    <span class="stat-symbol blue">↗</span>
+                </div>
+
+                <div class="stat-number" id="totalTransactions">0</div>
+
+                <div class="stat-note">
+                    Recorded expenses
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-label">
+                    Average expense
+                    <span class="stat-symbol gold">◎</span>
+                </div>
+
+                <div class="stat-number" id="averageExpense">₹0</div>
+
+                <div class="stat-note">
+                    Average per transaction
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-label">
+                    Highest expense
+                    <span class="stat-symbol rose">↑</span>
+                </div>
+
+                <div class="stat-number" id="highestExpense">₹0</div>
+
+                <div class="stat-note">
+                    Largest recorded transaction
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- CATEGORY SUMMARY -->
+        <section class="summary-panel">
+
+            <div class="summary-heading">
+                <div>
+                    <div class="section-kicker">SPENDING OVERVIEW</div>
+                    <h2>Category breakdown</h2>
+                </div>
+
+                <span class="summary-icon">📊</span>
+            </div>
+
+            <div id="categorySummary" class="category-summary">
+                <div class="summary-empty">
+                    Add expenses to see your spending breakdown.
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- EXPENSE TABLE -->
+        <section class="panel" id="expenses">
+
+            <div class="panel-heading">
+
+                <div>
+                    <div class="section-kicker">YOUR TRANSACTIONS</div>
+
+                    <h2>Expense records</h2>
+
+                    <p class="panel-sub">
+                        View, manage and organise all your expenses.
+                    </p>
+                </div>
+
+                <button class="button soft" id="refreshBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="toolbar">
+
+                <label class="search">
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search title, category or description..."
+                    >
+                </label>
+
+
+                <select id="categoryFilter" aria-label="Filter category">
+                    <option value="">All categories</option>
+                </select>
+
+
+                <select id="paymentFilter" aria-label="Filter payment mode">
+                    <option value="">All payment modes</option>
+                </select>
+
+
+                <select id="sortFilter" aria-label="Sort expenses">
+                    <option value="date-desc">Latest first</option>
+                    <option value="date-asc">Oldest first</option>
+                    <option value="amount-desc">Highest amount</option>
+                    <option value="amount-asc">Lowest amount</option>
+                    <option value="title-asc">Title A to Z</option>
+                </select>
+
+            </div>
+
+
+            <!-- ALERT -->
+            <div id="alertBox" class="alert hidden" role="status"></div>
+
+
+            <!-- TABLE -->
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>EXPENSE</th>
+                            <th>CATEGORY</th>
+                            <th>PAYMENT MODE</th>
+                            <th>DATE</th>
+                            <th>DESCRIPTION</th>
+                            <th>AMOUNT</th>
+                            <th class="actions-heading">ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expenseTableBody">
+
+                        <tr>
+                            <td colspan="7" class="empty">
+                                Loading expenses...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="table-bottom">
+                <span id="recordCount">Showing 0 expenses</span>
+                <span>Live data from your Spring Boot API</span>
+            </div>
+
+        </section>
+
+
+        <footer>
+            ExpenseFlow <span>✦</span>
+            Expense Tracker Management System
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal-overlay hidden" id="modalOverlay">
+
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+
+        <div class="modal-top">
+
+            <div>
+                <div class="section-kicker">TRANSACTION INFORMATION</div>
+
+                <h2 id="modalTitle">Add new expense</h2>
+
+                <p class="panel-sub">
+                    Enter your expense details below.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="close-button"
+                id="closeModalBtn"
+                aria-label="Close"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- FORM -->
+        <form id="expenseForm">
+
+            <input type="hidden" id="expenseId">
+
+            <div class="form-grid">
+
+
+                <label class="field wide">
+                    Expense title <b>*</b>
+
+                    <input
+                        id="title"
+                        type="text"
+                        maxlength="150"
+                        placeholder="e.g. Monthly grocery shopping"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Amount (₹) <b>*</b>
+
+                    <input
+                        id="amount"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="e.g. 1500"
+                        required
+                    >
+                </label>
+
+
+                <label class="field">
+                    Category <b>*</b>
+
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Food</option>
+                        <option>Shopping</option>
+                        <option>Travel</option>
+                        <option>Education</option>
+                        <option>Health</option>
+                        <option>Entertainment</option>
+                        <option>Bills</option>
+                        <option>Rent</option>
+                        <option>Utilities</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+
+                <label class="field">
+                    Payment mode <b>*</b>
+
+                    <select id="paymentMode" required>
+                        <option value="">Select payment mode</option>
+                        <option>Cash</option>
+                        <option>UPI</option>
+                        <option>Credit Card</option>
+                        <option>Debit Card</option>
+                        <option>Net Banking</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+
+                <label class="field">
+                    Expense date <b>*</b>
+
+                    <input
+                        id="expenseDate"
+                        type="date"
+                        required
+                    >
+                </label>
+
+
+                <label class="field wide">
+                    Description
+
+                    <textarea
+                        id="description"
+                        maxlength="500"
+                        rows="3"
+                        placeholder="Add a short description about this expense..."
+                    ></textarea>
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="button soft"
+                    id="cancelBtn"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="button primary"
+                    id="saveBtn"
+                >
+                    Save expense
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
